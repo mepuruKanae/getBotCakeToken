@@ -1,0 +1,32 @@
+body {
+	font-family: Arial, sans-serif;
+	background-color: rgb(46, 46, 46);
+	height: 100px;
+	width: 220px;
+	display: flex;
+	flex-direction: column;      /* 设置为列方向 */
+	justify-content: space-evenly;      /* 垂直居中对齐 */
+	align-items: center;          /* 水平居中对齐 */
+	font-size: 18px;
+	color: chocolate;
+	margin: 5px 0 5px 0;
+	padding: 0;
+}
+
+#copyStatus {
+	line-height: 18px;
+	margin: 0;
+}
+
+input,
+button {
+	width: 80%;
+	display: block;
+}
+
+button {
+	background-color: rgb(46, 46, 46);
+	color: chocolate;
+	border-radius: 15px;
+	height: 40px;
+}
