@@ -1,7 +1,17 @@
 "use strict";
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    let senderUrl;
+    try {
+        senderUrl = new URL(sender.url);
+    } catch {
+        return false;
+    }
+
     if (sender.id !== chrome.runtime.id ||
+        sender.frameId !== 0 ||
+        senderUrl.protocol !== "https:" ||
+        senderUrl.hostname !== "botcake.io" ||
         request === null ||
         typeof request !== "object" ||
         Array.isArray(request) ||

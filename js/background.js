@@ -7,7 +7,7 @@ function hasExactKeys(value, expectedKeys) {
         typeof value === "object" &&
         !Array.isArray(value) &&
         Object.keys(value).length === expectedKeys.length &&
-        expectedKeys.every((key) => Object.hasOwn(value, key));
+        expectedKeys.every((key) => Object.prototype.hasOwnProperty.call(value, key));
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
