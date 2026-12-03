@@ -1,20 +1,58 @@
 "use strict";
+
+const POPUP_URL = chrome.runtime.getURL("html/popup.html");
+
+function hasExactKeys(value, expectedKeys) {
+    return value !== null &&
+        typeof value === "object" &&
+        !Array.isArray(value) &&
+        Object.keys(value).length === expectedKeys.length &&
+        expectedKeys.every((key) => Object.hasOwn(value, key));
+}
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.action === "injectScript") {
-        let tabId = message.tabId;
-        chrome.scripting.executeScript({
-            target: { tabId: tabId },
-            files: ['js/content.js']
-        }, () => {
-            sendResponse({ success: true });
-        });
-        return true; // 保持通道打开以便异步响应
+    // Only the extension's own popup may request a token from the active Botcake tab.
+    if (sender.id !== chrome.runtime.id || sender.url !== POPUP_URL) {
+        return false;
     }
-    else if (message.action === "getCookies") {
-        chrome.cookies.getAll({ url: message.url }, (cookies) => {
-            sendResponse({ cookies });
-        });
-        // 返回 true 以指示将异步发送响应
-        return true;
+
+    if (!hasExactKeys(message, ["action", "tabId"]) ||
+        message.action !== "fetchToken" ||
+        !Number.isInteger(message.tabId) || message.tabId < 0) {
+        sendResponse({ error: "Invalid request" });
+        return false;
     }
+
+    chrome.tabs.get(message.tabId, (tab) => {
+        if (chrome.runtime.lastError ||
+            !tab ||
+            !tab.active ||
+            typeof tab.url !== "string") {
+            sendResponse({ error: "No active Botcake tab" });
+            return;
+        }
+
+        let url;
+        try {
+            url = new URL(tab.url);
+        } catch {
+            sendResponse({ error: "Invalid tab URL" });
+            return;
+        }
+
+        if (url.protocol !== "https:" || url.hostname !== "botcake.io") {
+            sendResponse({ error: "Active tab is not Botcake" });
+            return;
+        }
+
+        chrome.tabs.sendMessage(message.tabId, { action: "getTokenCookie" }, (response) => {
+            if (chrome.runtime.lastError) {
+                sendResponse({ error: "Botcake content script is unavailable" });
+                return;
+            }
+            sendResponse(response);
+        });
+    });
+
+    return true;
 });
