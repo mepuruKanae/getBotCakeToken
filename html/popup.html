@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="../css/popup.css">
+</head>
+
+<body>
+	<p id="copyStatus" role="status" aria-live="polite">尚未获取 Token</p>
+	<div class="token-row">
+		<input id="userInput" type="password" autocomplete="off" placeholder="Token" aria-label="Token" readonly>
+		<button id="copyTokenBtn" type="button" disabled>复制</button>
+	</div>
+	<button id="fetchTokenBtn" type="button">获取 Token</button>
+
+	<script src="../js/popup.js"></script>
+</body>
+
+</html>

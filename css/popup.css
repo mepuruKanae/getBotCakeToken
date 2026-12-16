@@ -1,0 +1,51 @@
+body {
+	font-family: Arial, sans-serif;
+	background-color: rgb(46, 46, 46);
+	min-height: 120px;
+	width: 280px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-evenly;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	color: chocolate;
+	margin: 5px 0;
+	padding: 8px;
+}
+
+#copyStatus {
+	line-height: 18px;
+	min-height: 18px;
+	margin: 0;
+	text-align: center;
+}
+
+.token-row {
+	width: 100%;
+	display: flex;
+	gap: 6px;
+}
+
+#userInput {
+	box-sizing: border-box;
+	min-width: 0;
+	flex: 1;
+}
+
+button {
+	background-color: rgb(46, 46, 46);
+	color: chocolate;
+	border: 1px solid chocolate;
+	border-radius: 8px;
+	min-height: 34px;
+	padding: 4px 10px;
+}
+
+#fetchTokenBtn {
+	width: 100%;
+}
+
+button:disabled {
+	opacity: 0.55;
+}
